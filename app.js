@@ -3,8 +3,8 @@
   var carga = document.getElementById('carga'), num = carga.querySelector('b');
   function fin(){ carga.classList.add('fuera'); document.body.classList.add('listo'); }
   if (quieto) { fin(); } else {
-    var t0 = performance.now(), dur = 420;
-    (function paso(t){ var p = Math.min(1,(t-t0)/dur); num.textContent = Math.round(p*100); p<1 ? requestAnimationFrame(paso) : setTimeout(fin,60); })(t0);
+    var t0 = performance.now(), dur = 420, ult = -1;
+    (function paso(t){ var p = Math.min(1,(t-t0)/dur); var v = Math.round(p*10)*10; if (v !== ult) { ult = v; num.textContent = v; } p<1 ? requestAnimationFrame(paso) : setTimeout(fin,60); })(t0);
     setTimeout(fin, 1600);
   }
 
