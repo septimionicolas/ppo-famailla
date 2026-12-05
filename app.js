@@ -3,8 +3,8 @@
   var carga = document.getElementById('carga'), num = carga.querySelector('b');
   function fin(){ carga.classList.add('fuera'); document.body.classList.add('listo'); }
   if (quieto) { fin(); } else {
-    var t0 = performance.now(), dur = 650;
-    (function paso(t){ var p = Math.min(1,(t-t0)/dur); num.textContent = Math.round(p*100); p<1 ? requestAnimationFrame(paso) : setTimeout(fin,180); })(t0);
+    var t0 = performance.now(), dur = 420;
+    (function paso(t){ var p = Math.min(1,(t-t0)/dur); num.textContent = Math.round(p*100); p<1 ? requestAnimationFrame(paso) : setTimeout(fin,60); })(t0);
     setTimeout(fin, 1600);
   }
 
@@ -15,7 +15,7 @@
     t.split(' ').forEach(function(pal, j){
       if (j) el.appendChild(document.createTextNode(' '));
       var w = document.createElement('span'); w.style.whiteSpace = 'nowrap'; w.style.display = 'inline-block';
-      pal.split('').forEach(function(ch){ var s = document.createElement('span'); s.className = 'l'; s.textContent = ch; s.style.transitionDelay = (k++*45) + 'ms'; w.appendChild(s); });
+      pal.split('').forEach(function(ch){ var s = document.createElement('span'); s.className = 'l'; s.textContent = ch; s.style.transitionDelay = (k++*22) + 'ms'; w.appendChild(s); });
       el.appendChild(w);
     });
   });
@@ -40,7 +40,10 @@
   function arrancar(){ if (andando || quieto) return; andando = true; requestAnimationFrame(pintar); }
   function iniciarCielo(){ medir(); addEventListener('resize', medir); arrancar();
     if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ viendo = e[0].isIntersecting; if (viendo) arrancar(); }).observe(cielo); }
-  addEventListener('load', function(){ (window.requestIdleCallback || function(f){ setTimeout(f, 1200); })(iniciarCielo, {timeout:2500}); });
+  var cieloListo = false;
+  function unaVez(){ if (cieloListo) return; cieloListo = true; ['pointermove','touchstart','scroll','keydown'].forEach(function(ev){ removeEventListener(ev, unaVez); }); iniciarCielo(); }
+  ['pointermove','touchstart','scroll','keydown'].forEach(function(ev){ addEventListener(ev, unaVez, {passive:true}); });
+  addEventListener('load', function(){ setTimeout(unaVez, 9000); });
 
   var pausa = document.getElementById('pausa');
   pausa.addEventListener('click', function(){
