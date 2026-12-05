@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Pedro Pablo Orellana · Famaillá (borrador)</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<div id="avance" aria-hidden="true"></div>
+<div id="carga" aria-hidden="true"><b>0</b><span>Famaillá · Tucumán</span></div>
+
+<header class="barra" id="barra">
+  <div class="ancho">
+    <a class="mono" href="#inicio" aria-label="Inicio"><i>PPO</i><span>Pedro Pablo Orellana <small>· Famaillá</small></span></a>
+    <nav class="enlaces" aria-label="Secciones">
+      <a href="#cifras">Cifras</a><a href="#trayectoria">Trayectoria</a><a href="#gestion">Gestión</a><a href="#medios">Medios</a><a href="#territorio">Territorio</a><a href="#cerca">Con la gente</a><a href="#contacto">Tu idea</a>
+      <button class="pausa" id="pausa" aria-pressed="false">Pausar movimiento</button>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="portada" id="inicio">
+  <canvas id="cielo" aria-hidden="true"></canvas>
+  <div class="franjas" aria-hidden="true"></div>
+  <div class="ancho">
+    <div class="titular">
+      <p class="volanta">Municipalidad de Famaillá · Tucumán</p>
+      <h1 aria-label="Pedro Pablo Orellana"><span aria-hidden="true" data-letras>Pedro Pablo</span> <em aria-hidden="true" data-letras>Orellana</em></h1>
+      <p class="lema">Juventud, vocación y compromiso al servicio de la gente.</p>
+      <ul class="cargos"><li>Jefe de Gabinete</li><li>Concejal en uso de licencia</li></ul>
+      <a class="baja" href="#cifras">Recorré la gestión</a>
+    </div>
+    <div class="retrato"><img id="retrato" src="img/retrato.jpg" alt="Retrato de Pedro Pablo Orellana, de traje gris con escarapela argentina" width="820" height="1380" fetchpriority="high"></div>
+  </div>
+</section>
+
+<div class="cinta" aria-hidden="true"><div>
+  <span>Obras</span><span>Salud</span><span>Jóvenes</span><span>Deporte</span><span>Trabajo</span><span>Cultura</span><span>Barrios</span><span>Famaillá</span>
+  <span>Obras</span><span>Salud</span><span>Jóvenes</span><span>Deporte</span><span>Trabajo</span><span>Cultura</span><span>Barrios</span><span>Famaillá</span>
+</div></div>
+
+<section class="cifras" id="cifras">
+  <div class="ancho">
+    <p class="volanta ver">Famaillá en cifras</p>
+    <h2 class="ver">Lo que se hizo,<br>con número y con fuente.</h2>
+    <p class="bajada ver">Cada cifra sale de una nota de prensa o de una publicación propia, con el enlace para comprobarla.</p>
+    <div class="grilla4">
+      <div class="cifra ver"><b><span data-n="300">300</span><sup>+</sup></b><p>prestaciones médicas gratuitas con el Hospital Móvil en Nueva Baviera.</p><a href="https://www.primerafuente.com.ar/noticias/130489/hospital-movil-finalizo-operativo-famailla-mas-300-prestaciones-medicas" target="_blank" rel="noopener">Fuente: Primera Fuente, 19/6/2026</a></div>
+      <div class="cifra ver"><b><span data-n="20">20</span></b><p>medallas en el Nacional de Taekwon-Do ITF: 9 de oro y 11 de plata.</p><a href="https://www.instagram.com/reel/Dgf-Z2LtFNw/" target="_blank" rel="noopener">Fuente: publicación</a></div>
+      <div class="cifra ver"><b><span data-n="47">47</span><sup>ª</sup></b><p>Fiesta Nacional de la Empanada: tres noches con entrada gratis.</p><a href="https://www.comunicaciontucuman.gob.ar/noticia/cultura/243013/famailla-esta-listo-para-vivir-47-edicion-fiesta-nacional-empanada" target="_blank" rel="noopener">Fuente: Comunicación Tucumán, 2/9/2026</a></div>
+      <div class="cifra ver"><b><span data-n="27">27</span><sup>ha</sup></b><p>de ExpoNOA Productiva 2026, con 12 espacios de exposición.</p><a href="https://www.institucionalturismotuc.gob.ar/noticias/noticia/1379/Se+present%C3%B3+oficialmente+la+segunda+edici%C3%B3n+de+la+ExpoNOA+Productiva+2026" target="_blank" rel="noopener">Fuente: Tucumán Turismo, 19/5/2026</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="trayectoria">
+  <div class="ancho">
+    <p class="volanta ver">Trayectoria</p>
+    <h2 class="ver">Una nueva generación<br>en la política local.</h2>
+    <ol class="linea">
+      <li class="ver"><time datetime="2023-06">2023</time><h3>Concejal de Famaillá</h3><p>Electo en junio de 2023.</p><blockquote>«Famaillá le dijo sí a una nueva generación de concejales.»</blockquote></li>
+      <li class="ver"><time>Hoy</time><h3>Jefe de Gabinete de la Municipalidad</h3><p>Con la banca de concejal en uso de licencia, coordina las áreas del municipio junto al intendente Enrique Orellana.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="anio" style="padding-top:0">
+  <div class="ancho">
+    <p class="volanta ver">2026, mes a mes</p>
+    <h2 class="ver">Un año que no paró.</h2>
+    <p class="bajada ver">Deslizá por los hitos del año. Las fuentes están en Gestión y en Medios.</p>
+  </div>
+  <ol class="anio" tabindex="0" aria-label="Hitos de 2026" style="margin:0 auto;width:min(1160px,100%)"><li><b>Feb</b><strong>Corsos Internacionales</strong><span>Edición 31, tres noches.</span></li><li><b>May</b><strong>ExpoNOA Productiva</strong><span>27 hectáreas y 12 espacios.</span></li><li><b>Jun</b><strong>Hospital Móvil</strong><span>Más de 300 prestaciones en Nueva Baviera.</span></li><li><b>Jul</b><strong>Fiesta de los Mellizos</strong><span>Presentación de la fiesta nacional.</span></li><li><b>Sep</b><strong>Fiesta de la Empanada</strong><span>Edición 47, entrada gratis.</span></li><li><b>Dic</b><strong>20 medallas</strong><span>Taekwon-Do ITF: 9 de oro y 11 de plata.</span></li></ol>
+</section>
+
+<section class="cifras" id="gestion">
+  <div class="ancho">
+    <p class="volanta ver">Gestión</p>
+    <h2 class="ver">Hechos, no anuncios.</h2>
+    <p class="bajada ver">Elegí un tema. Cada tarjeta dice en qué está y dónde verlo.</p>
+    <div class="filtros ver" role="group" aria-label="Filtrar por tema">
+      <button aria-pressed="true" data-f="todo">Todo</button>
+      <button aria-pressed="false" data-f="obras">Obras</button>
+      <button aria-pressed="false" data-f="salud">Salud</button>
+      <button aria-pressed="false" data-f="jovenes">Jóvenes y deporte</button>
+      <button aria-pressed="false" data-f="trabajo">Trabajo</button>
+      <button aria-pressed="false" data-f="cultura">Cultura</button>
+    </div>
+    <div class="tarjetas" id="tarjetas">
+      <article class="tarjeta ver" data-t="obras"><span class="estado obra">En obra</span><h3>Construir el nuevo Cementerio de Famaillá</h3><p>Ante el colapso del actual, el Municipio decidió continuar la obra con fondos propios.</p><div class="pie"><span>Famaillá</span><a href="https://www.instagram.com/reel/Dc9AfAsN906/" target="_blank" rel="noopener">Ver publicación</a></div></article>
+      <article class="tarjeta ver" data-t="salud"><span class="estado">Hecho</span><h3>Llevar el Hospital Móvil a Nueva Baviera</h3><p>Atención gratuita para vecinos de toda la zona, gestionada por el Municipio junto a la Provincia.</p><div class="pie"><span>Nueva Baviera</span><a href="https://www.instagram.com/reel/DZu4UjMRSuj/" target="_blank" rel="noopener">Ver publicación</a></div></article>
+      <article class="tarjeta ver" data-t="trabajo"><span class="estado">Hecho</span><h3>Equipar a una emprendedora de costura</h3><p>Una overlock industrial de 5 hilos y una máquina de coser para fortalecer su emprendimiento.</p><div class="pie"><span>Famaillá</span><a href="https://www.instagram.com/reel/DeH9ZjGtc58/" target="_blank" rel="noopener">Ver publicación</a></div></article>
+      <article class="tarjeta ver" data-t="jovenes"><span class="estado">Hecho</span><h3>Formar jóvenes preventores</h3><p>Jornada del programa provincial Jóvenes Preventores en Consumos Problemáticos, con alumnos de los últimos años.</p><div class="pie"><span>Famaillá</span><a href="https://www.instagram.com/p/DZvuE2gFOXf/" target="_blank" rel="noopener">Ver publicación</a></div></article>
+      <article class="tarjeta ver" data-t="jovenes"><span class="estado">Hecho</span><h3>Acompañar al deporte</h3><p>Los deportistas de Famaillá volvieron del Nacional de Taekwon-Do ITF, en Mendoza, con 20 medallas.</p><div class="pie"><span>Famaillá</span><a href="https://www.instagram.com/reel/Dgf-Z2LtFNw/" target="_blank" rel="noopener">Ver publicación</a></div></article>
+      <article class="tarjeta ver" data-t="obras"><span class="estado obra">En gestión</span><h3>Gestionar proyectos ante la Provincia</h3><p>Reunión de trabajo con el ministro del Interior para avanzar en iniciativas para la ciudad.</p><div class="pie"><span>San Miguel de Tucumán</span><a href="https://www.instagram.com/p/DeuU7JRlMKH/" target="_blank" rel="noopener">Ver publicación</a></div></article>
+      <article class="tarjeta ver" data-t="cultura"><span class="estado">Hecho</span><h3>Celebrar la Fiesta Nacional de la Empanada</h3><p>La edición 47, tres noches con entrada totalmente gratis.</p><div class="pie"><span>Famaillá</span><a href="https://www.instagram.com/p/DcMA5DORK-F/" target="_blank" rel="noopener">Ver publicación</a></div></article>
+      <article class="tarjeta ver" data-t="cultura"><span class="estado">Hecho</span><h3>Estar en los barrios</h3><p>Día de la Madre en Nueva Baviera, bingo en Barrio Chacarita y acto en la Escuela 321 de La Rinconada.</p><div class="pie"><span>Tres barrios</span><a href="https://www.instagram.com/p/De-0eNzkXLJ/" target="_blank" rel="noopener">Ver publicación</a></div></article>
+      <article class="tarjeta ver" data-t="trabajo"><span class="estado">Hecho</span><h3>Presentar la ExpoNOA Productiva 2026</h3><p>Segunda edición, del 21 al 25 de mayo en el Parque Industrial: 27 hectáreas y 12 espacios.</p><div class="pie"><span>Parque Industrial</span><a href="https://www.institucionalturismotuc.gob.ar/noticias/noticia/1379/Se+present%C3%B3+oficialmente+la+segunda+edici%C3%B3n+de+la+ExpoNOA+Productiva+2026" target="_blank" rel="noopener">Ver nota</a></div></article>
+      <article class="tarjeta ver" data-t="cultura"><span class="estado">Hecho</span><h3>Lanzar los Corsos Internacionales</h3><p>La edición 31, del 20 al 22 de febrero de 2026, declarada de interés turístico.</p><div class="pie"><span>Famaillá</span><a href="https://www.institucionalturismotuc.gob.ar/noticias/noticia/1333/Famaill%C3%A1+present%C3%B3+los+Corsos+2026:+tres+noches+de+m%C3%BAsica,+color+y+tradici%C3%B3n+en+el+coraz%C3%B3n+de+Tucum%C3%A1n" target="_blank" rel="noopener">Ver nota</a></div></article>
+      <article class="tarjeta ver" data-t="cultura"><span class="estado">Hecho</span><h3>Reunir a los mellizos del país</h3><p>Presentación de la Fiesta Nacional de los Mellizos, un clásico de la ciudad.</p><div class="pie"><span>Famaillá</span><a href="https://www.institucionalturismotuc.gob.ar/noticias/noticia/1426/Famaill%C3%A1+volver%C3%A1+a+reunir+a+mellizos+de+todo+el+pa%C3%ADs+en+una+fiesta+%C3%BAnica+y+llena+de+emoci%C3%B3n" target="_blank" rel="noopener">Ver nota</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="medios">
+  <div class="ancho">
+    <p class="volanta ver">En los medios</p>
+    <h2 class="ver">Lo dicen los diarios.</h2>
+    <p class="bajada ver">Notas de 2026 que lo nombran como jefe de Gabinete. Tocá para leer la original.</p>
+    <div class="notas">
+      <a class="ver" href="https://www.comunicaciontucuman.gob.ar/noticia/cultura/243013/famailla-esta-listo-para-vivir-47-edicion-fiesta-nacional-empanada" target="_blank" rel="noopener"><small>Comunicación Tucumán · 2 sep 2026</small><b>Famaillá está listo para vivir la 47° edición de la Fiesta Nacional de la Empanada</b><span>Presentación oficial de la fiesta: tres noches con entrada libre.</span></a>
+      <a class="ver" href="https://www.institucionalturismotuc.gob.ar/noticias/noticia/1426/Famaill%C3%A1+volver%C3%A1+a+reunir+a+mellizos+de+todo+el+pa%C3%ADs+en+una+fiesta+%C3%BAnica+y+llena+de+emoci%C3%B3n" target="_blank" rel="noopener"><small>Tucumán Turismo · 8 jul 2026</small><b>Famaillá volverá a reunir a mellizos de todo el país en una fiesta única y llena de emoción</b><span>Presentación de la Fiesta Nacional de los Mellizos.</span></a>
+      <a class="ver" href="https://www.primerafuente.com.ar/noticias/130489/hospital-movil-finalizo-operativo-famailla-mas-300-prestaciones-medicas" target="_blank" rel="noopener"><small>Primera Fuente · 19 jun 2026</small><b>El Hospital Móvil finalizó su operativo en Famaillá con más de 300 prestaciones médicas</b><span>Cierre del operativo de salud gratuito en Nueva Baviera.</span></a>
+      <a class="ver" href="https://www.lv12.com.ar/hospital-movil/el-hospital-movil-culmino-su-atencion-mas-300-prestaciones-salud-n199552" target="_blank" rel="noopener"><small>LV12 · 19 jun 2026</small><b>El Hospital Móvil culminó su atención con más de 300 prestaciones de salud</b><span>La radio tucumana cubrió el cierre del operativo.</span></a>
+      <a class="ver" href="https://www.institucionalturismotuc.gob.ar/noticias/noticia/1379/Se+present%C3%B3+oficialmente+la+segunda+edici%C3%B3n+de+la+ExpoNOA+Productiva+2026" target="_blank" rel="noopener"><small>Tucumán Turismo · 19 may 2026</small><b>Se presentó oficialmente la segunda edición de la ExpoNOA Productiva 2026</b><span>Del 21 al 25 de mayo en el Parque Industrial: 27 hectáreas y 12 espacios de exposición.</span></a>
+      <a class="ver" href="https://www.institucionalturismotuc.gob.ar/noticias/noticia/1333/Famaill%C3%A1+present%C3%B3+los+Corsos+2026:+tres+noches+de+m%C3%BAsica,+color+y+tradici%C3%B3n+en+el+coraz%C3%B3n+de+Tucum%C3%A1n" target="_blank" rel="noopener"><small>Tucumán Turismo · 20 feb 2026</small><b>Famaillá presentó los Corsos 2026: tres noches de música, color y tradición</b><span>La edición 31 de los Corsos Internacionales, del 20 al 22 de febrero.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="territorio" id="territorio">
+  <div class="ancho">
+    <p class="volanta ver">Territorio</p>
+    <h2 class="ver">Famaillá, punto por punto.</h2>
+    <p class="bajada ver">Tocá una parada y el mapa te lleva.</p>
+    <div class="marco ver">
+      <div id="mapa" role="application" aria-label="Mapa de Famaillá con paradas de la gestión"></div>
+      <div class="paradas" id="paradas" role="group" aria-label="Paradas">
+        <button aria-pressed="true" data-i="0"><b>Municipalidad</b><small>Donde se coordina la gestión</small></button>
+        <button aria-pressed="false" data-i="1"><b>Nueva Baviera</b><small>Hospital Móvil · Día de la Madre</small></button>
+        <button aria-pressed="false" data-i="2"><b>Cementerio actual</b><small>Colapsado: por eso la obra nueva</small></button>
+        <button aria-pressed="false" data-i="3"><b>Toda la ciudad</b><small>Vista general</small></button>
+      </div>
+    </div>
+    <p class="notamapa ver">Ubicaciones de OpenStreetMap. Faltan Barrio Chacarita, La Rinconada y el predio del nuevo cementerio: las marca Pedro.</p>
+  </div>
+</section>
+
+<section class="cerca" id="cerca">
+  <div class="ancho">
+    <p class="volanta ver">Con la gente</p>
+    <h2 class="ver">La gestión se hace caminando.</h2>
+    <p class="bajada ver">Deslizá para recorrer.</p>
+  </div>
+  <div class="riel" id="riel" tabindex="0" aria-label="Galería de fotos, deslizable">
+    <figure><img loading="lazy" src="img/DdhXlqLFB_d.jpg" alt="Pedro Pablo Orellana abrazado con tres vecinas en un festejo nocturno"><figcaption>Con vecinas, en un festejo de la ciudad</figcaption></figure>
+    <figure><img loading="lazy" src="img/De-0eNzkXLJ.jpg" alt="Familias reunidas en mesas al aire libre de noche"><figcaption>Día de la Madre en Nueva Baviera</figcaption></figure>
+    <figure><img loading="lazy" src="img/DeuU7JRlMKH.jpg" alt="Reunión de trabajo en un despacho, tres personas alrededor de un escritorio"><figcaption>Reunión de trabajo en el Ministerio del Interior</figcaption></figure>
+    <figure><img loading="lazy" src="img/DZ76y08ht44.jpg" alt="Pedro Pablo Orellana entre dos mujeres en una oficina"><figcaption>Encuentros de trabajo</figcaption></figure>
+    <figure><img loading="lazy" src="img/DaLR1cFEamS.jpg" alt="Pedro Pablo Orellana conversa con una religiosa y otra mujer"><figcaption>Con las instituciones de la comunidad</figcaption></figure>
+    <figure><img loading="lazy" src="img/DQJpuKbEUla.jpg" alt="Pedro Pablo Orellana habla con micrófono en un escenario"><figcaption>En un acto, con la palabra</figcaption></figure>
+  </div>
+</section>
+
+<section class="ciudad">
+  <div class="ancho">
+    <p class="volanta ver">Famaillá</p>
+    <q class="ver">Dicen que las mejores cosas del mundo están lejos. <span>La mejor empanada del mundo está acá.</span></q>
+    <p class="bajada ver" style="margin-inline:auto">Capital Nacional de la Empanada.</p>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="ancho">
+    <div class="caja ver">
+      <div>
+        <p class="volanta">Tu idea</p>
+        <h2>Contanos qué necesita tu barrio.</h2>
+        <p class="bajada">Un reclamo, una propuesta o una invitación. Decinos de qué barrio sos y de qué tema se trata.</p>
+        <p style="margin-top:22px"><a class="boton" href="https://www.instagram.com/pedropablo_orellana/" target="_blank" rel="noopener">Escribirle por Instagram</a></p>
+      </div>
+      <form id="idea" novalidate>
+        <label>Tu barrio<input name="barrio" autocomplete="off" placeholder="Nueva Baviera, Chacarita, La Rinconada…"></label>
+        <label>Tema<select name="tema"><option>Obras y servicios</option><option>Salud</option><option>Jóvenes y deporte</option><option>Trabajo y emprendedores</option><option>Cultura y fiestas</option><option>Otro</option></select></label>
+        <label>Tu idea<textarea name="idea" rows="4"></textarea></label>
+        <button class="boton" type="submit">Enviar idea</button>
+        <p id="gracias" role="status"></p>
+        <p class="aviso">Formulario de muestra: en este borrador no envía ni guarda nada.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <p><strong>Borrador de demostración, no oficial y sin publicar.</strong> Textos, cifras y fotos tomados de notas de prensa enlazadas y del Instagram público <a href="https://www.instagram.com/pedropablo_orellana/" target="_blank" rel="noopener">@pedropablo_orellana</a>. No es un sitio de la Municipalidad de Famaillá. Falta la revisión de Pedro.</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
