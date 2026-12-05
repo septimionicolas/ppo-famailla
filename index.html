@@ -65,6 +65,8 @@ header.barra.fija{background:rgba(7,20,38,.82);backdrop-filter:blur(12px);border
 nav.enlaces{display:flex;gap:4px;align-items:center}
 nav.enlaces a{color:var(--tinta);text-decoration:none;font-size:.86rem;padding:10px 10px;border-radius:8px;display:none}
 .pausa .largo{display:none}
+.pausa .corto{display:block;width:10px;height:12px;border-inline:3px solid var(--suave)}
+.pausa[aria-pressed=true] .corto{width:0;border-inline:0;border-left:11px solid var(--suave);border-block:7px solid transparent;height:0}
 .menu{font:inherit;font-size:.8rem;font-weight:700;color:#04192e;background:linear-gradient(180deg,#b6e0fc,var(--celeste));border:0;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer}
 .panel{position:fixed;inset:64px 12px auto 12px;z-index:19;background:rgba(7,20,38,.97);border:1px solid var(--linea);border-radius:20px;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .panel[hidden]{display:none}
@@ -175,7 +177,7 @@ body.listo .titular h1 .l{opacity:1;transform:none}
 .retrato img{transition:transform .25s ease-out}
 .cinta{contain:layout paint;content-visibility:auto;contain-intrinsic-size:auto 70px;overflow:hidden;border-block:1px solid var(--linea);background:#06101f;padding:16px 0}
 .cinta div{display:flex;gap:38px;width:max-content;animation:corre 38s linear infinite;font-family:var(--serif);font-size:clamp(1.3rem,4vw,2rem);white-space:nowrap}
-.cinta span::after{content:"✦";color:var(--oro);margin-left:38px;font-size:.6em;vertical-align:middle}
+.cinta span::after{content:"";display:inline-block;width:.34em;height:.34em;background:var(--oro);transform:rotate(45deg);margin-left:38px;vertical-align:middle}
 .cinta span:nth-child(even){color:var(--celeste);font-style:italic}
 @keyframes corre{to{transform:translateX(-50%)}}
 .tarjeta{transform-style:preserve-3d;will-change:transform}
@@ -245,7 +247,7 @@ body.quieto .ver,body.quieto .titular h1 .l{opacity:1;transform:none}
     <a class="mono" href="#inicio"><img src="escudo.svg" width="34" height="40" alt="Escudo justicialista"><span>Pedro Pablo Orellana <small>· Famaillá</small></span></a>
     <nav class="enlaces" aria-label="Secciones">
       <a href="#cifras">Cifras</a><a href="#trayectoria">Trayectoria</a><a href="#gestion">Gestión</a><a href="#medios">Medios</a><a href="#territorio">Territorio</a><a href="#redes">Redes</a><a href="#contacto">Tu idea</a><a class="red" href="https://www.instagram.com/pedropablo_orellana/" target="_blank" rel="noopener" aria-label="Instagram de Pedro Pablo Orellana"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-      <button class="pausa" id="pausa" aria-pressed="false" aria-label="Pausar movimiento"><span class="corto" aria-hidden="true">❚❚</span><span class="largo">Pausar movimiento</span></button>
+      <button class="pausa" id="pausa" aria-pressed="false" aria-label="Pausar movimiento"><span class="corto" aria-hidden="true"></span><span class="largo">Pausar movimiento</span></button>
       <button class="menu" id="menu" aria-expanded="false" aria-controls="panel">Menú</button>
     </nav>
   </div>
@@ -442,7 +444,7 @@ body.quieto .ver,body.quieto .titular h1 .l{opacity:1;transform:none}
 <footer>
   <div class="ancho">
     <p><strong>Borrador de demostración, no oficial y sin publicar.</strong> Textos, cifras y fotos tomados de notas de prensa enlazadas y del Instagram público <a href="https://www.instagram.com/pedropablo_orellana/" target="_blank" rel="noopener">@pedropablo_orellana</a>. No es un sitio de la Municipalidad de Famaillá. Falta la revisión de Pedro.</p>
-    <a class="arriba" href="#inicio">↑ Volver arriba</a> <a class="arriba red" href="https://www.instagram.com/pedropablo_orellana/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Instagram</a>
+    <a class="arriba" href="#inicio">Volver arriba</a> <a class="arriba red" href="https://www.instagram.com/pedropablo_orellana/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Instagram</a>
   </div>
 </footer>
 

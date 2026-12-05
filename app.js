@@ -51,7 +51,6 @@
     document.body.classList.toggle('quieto', quieto);
     pausa.setAttribute('aria-pressed', quieto);
     pausa.querySelector('.largo').textContent = quieto ? 'Activar movimiento' : 'Pausar movimiento';
-    pausa.querySelector('.corto').textContent = quieto ? '▶' : '❚❚';
     pausa.setAttribute('aria-label', quieto ? 'Activar movimiento' : 'Pausar movimiento');
     if (quieto) document.getElementById('retrato').style.transform = ''; else arrancar();
   });
