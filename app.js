@@ -59,9 +59,11 @@
   function medirTope(){ tope = Math.max(1, document.documentElement.scrollHeight - innerHeight); }
   addEventListener('load', medirTope); addEventListener('resize', medirTope); setTimeout(medirTope, 3000);
 
-  // Enlaces internos: segundo ajuste cuando las secciones terminan de medirse
+  // Enlaces internos: salto directo y reajuste cuando la sección termina de medirse
   document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return; var d = document.querySelector(a.getAttribute('href')); if (!d) return;
-    setTimeout(function(){ if (Math.abs(d.getBoundingClientRect().top - 64) > 40) d.scrollIntoView({behavior: quieto ? 'auto' : 'smooth'}); }, 700); });
+    e.preventDefault(); history.replaceState(null, '', a.getAttribute('href'));
+    function saltar(){ d.scrollIntoView({behavior:'auto'}); }
+    saltar(); requestAnimationFrame(function(){ requestAnimationFrame(saltar); }); setTimeout(saltar, 250); setTimeout(saltar, 600); });
 
   // Menú del celular
   var menu = document.getElementById('menu'), panel = document.getElementById('panel');
