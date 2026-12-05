@@ -3,9 +3,9 @@
   var carga = document.getElementById('carga'), num = carga.querySelector('b');
   function fin(){ carga.classList.add('fuera'); document.body.classList.add('listo'); }
   if (quieto) { fin(); } else {
-    var t0 = performance.now(), dur = 1100;
+    var t0 = performance.now(), dur = 650;
     (function paso(t){ var p = Math.min(1,(t-t0)/dur); num.textContent = Math.round(p*100); p<1 ? requestAnimationFrame(paso) : setTimeout(fin,180); })(t0);
-    setTimeout(fin, 2500);
+    setTimeout(fin, 1600);
   }
 
   // Letras del nombre
@@ -20,39 +20,55 @@
     });
   });
 
-  // Cielo: luces que flotan
-  var cielo = document.getElementById('cielo'), cx = cielo.getContext('2d'), luces = [], W, H, viendo = true;
-  function medir(){ var r = cielo.getBoundingClientRect(), d = Math.min(devicePixelRatio||1, 2); W = r.width; H = r.height; cielo.width = W*d; cielo.height = H*d; cx.setTransform(d,0,0,d,0,0); }
-  medir(); addEventListener('resize', medir);
-  for (var i=0;i<46;i++) luces.push({x:Math.random(), y:Math.random(), r:Math.random()*2.2+.6, v:Math.random()*.00035+.00008, f:Math.random()*6.28, o:i%7===0});
+  // Cielo: luces que flotan (liviano: sprites, 30 cuadros, arranca cuando la página está quieta)
+  var cielo = document.getElementById('cielo'), cx = cielo.getContext('2d'), luces = [], W = 0, H = 0, viendo = true, andando = false, ultimo = 0;
+  function sprite(col){ var s = document.createElement('canvas'); s.width = s.height = 32; var g = s.getContext('2d'), r = g.createRadialGradient(16,16,0,16,16,16); r.addColorStop(0,'rgba('+col+',1)'); r.addColorStop(.25,'rgba('+col+',.55)'); r.addColorStop(1,'rgba('+col+',0)'); g.fillStyle = r; g.fillRect(0,0,32,32); return s; }
+  var SP = [sprite('150,210,255'), sprite('242,184,75')];
+  function medir(){ var d = Math.min(devicePixelRatio||1, 1.5); W = cielo.clientWidth; H = cielo.clientHeight; cielo.width = W*d; cielo.height = H*d; cx.setTransform(d,0,0,d,0,0); }
+  for (var i=0;i<28;i++) luces.push({x:Math.random(), y:Math.random(), r:Math.random()*9+5, v:Math.random()*.0007+.00016, f:Math.random()*6.28, o:i%7===0?1:0});
   function pintar(t){
+    if (!viendo || quieto) { andando = false; return; }
+    requestAnimationFrame(pintar);
+    if (t - ultimo < 33) return; ultimo = t;
     cx.clearRect(0,0,W,H);
-    luces.forEach(function(l){
-      if (!quieto) { l.y -= l.v; if (l.y < -.05) { l.y = 1.05; l.x = Math.random(); } }
-      var x = (l.x + Math.sin(t*.0003 + l.f)*.02)*W, y = l.y*H, a = .35 + .35*Math.sin(t*.0012 + l.f);
-      cx.beginPath(); cx.arc(x,y,l.r,0,6.28); cx.fillStyle = l.o ? 'rgba(242,184,75,'+a+')' : 'rgba(150,210,255,'+a+')'; cx.shadowBlur = 12; cx.shadowColor = cx.fillStyle; cx.fill();
-    });
-    if (viendo && !quieto) requestAnimationFrame(pintar);
+    for (var n=0;n<luces.length;n++){ var l = luces[n];
+      l.y -= l.v; if (l.y < -.05) { l.y = 1.05; l.x = Math.random(); }
+      cx.globalAlpha = .35 + .35*Math.sin(t*.0012 + l.f);
+      cx.drawImage(SP[l.o], (l.x + Math.sin(t*.0003 + l.f)*.02)*W - l.r, l.y*H - l.r, l.r*2, l.r*2);
+    }
   }
-  pintar(0); if (!quieto) requestAnimationFrame(pintar);
-  if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ var antes = viendo; viendo = e[0].isIntersecting; if (viendo && !antes && !quieto) requestAnimationFrame(pintar); }).observe(cielo);
+  function arrancar(){ if (andando || quieto) return; andando = true; requestAnimationFrame(pintar); }
+  function iniciarCielo(){ medir(); addEventListener('resize', medir); arrancar();
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ viendo = e[0].isIntersecting; if (viendo) arrancar(); }).observe(cielo); }
+  addEventListener('load', function(){ (window.requestIdleCallback || function(f){ setTimeout(f, 1200); })(iniciarCielo, {timeout:2500}); });
 
   var pausa = document.getElementById('pausa');
   pausa.addEventListener('click', function(){
     quieto = !document.body.classList.contains('quieto');
     document.body.classList.toggle('quieto', quieto);
     pausa.setAttribute('aria-pressed', quieto);
-    pausa.textContent = quieto ? 'Activar movimiento' : 'Pausar movimiento';
-    if (quieto) document.getElementById('retrato').style.transform = ''; else requestAnimationFrame(pintar);
+    pausa.querySelector('.largo').textContent = quieto ? 'Activar movimiento' : 'Pausar movimiento';
+    pausa.querySelector('.corto').textContent = quieto ? '▶' : '❚❚';
+    pausa.setAttribute('aria-label', quieto ? 'Activar movimiento' : 'Pausar movimiento');
+    if (quieto) document.getElementById('retrato').style.transform = ''; else arrancar();
   });
 
-  var avance = document.getElementById('avance');
+  var avance = document.getElementById('avance'), tope = 1;
+  function medirTope(){ tope = Math.max(1, document.documentElement.scrollHeight - innerHeight); }
+  addEventListener('load', medirTope); addEventListener('resize', medirTope); setTimeout(medirTope, 3000);
+
+  // Menú del celular
+  var menu = document.getElementById('menu'), panel = document.getElementById('panel');
+  function cerrar(){ panel.hidden = true; menu.setAttribute('aria-expanded', 'false'); }
+  menu.addEventListener('click', function(){ panel.hidden = !panel.hidden; menu.setAttribute('aria-expanded', String(!panel.hidden)); });
+  panel.addEventListener('click', function(e){ if (e.target.tagName === 'A') cerrar(); });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape') cerrar(); });
   var barra = document.getElementById('barra'), retrato = document.getElementById('retrato'), tic = false;
   addEventListener('scroll', function(){
     if (tic) return; tic = true;
     requestAnimationFrame(function(){
       var y = scrollY; barra.classList.toggle('fija', y > 40);
-      avance.style.transform = 'scaleX(' + (y / Math.max(1, document.documentElement.scrollHeight - innerHeight)) + ')';
+      avance.style.transform = 'scaleX(' + Math.min(1, y / tope) + ')';
       if (!quieto && y < innerHeight) retrato.style.transform = 'translateY(' + (y*0.12) + 'px) scale(' + (1 + y/innerHeight*0.06) + ')';
       tic = false;
     });
@@ -91,7 +107,7 @@
   ], mapa = null;
   function armarMapa(){
     if (mapa || !window.L) return;
-    mapa = L.map('mapa', {zoomControl:false, scrollWheelZoom:false, attributionControl:false}).setView(PARADAS[3].c, 13);
+    mapa = L.map('mapa', {zoomControl:false, scrollWheelZoom:false, attributionControl:false, dragging:!L.Browser.mobile}).setView(PARADAS[3].c, 13);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, className:'noche', attribution:'© OpenStreetMap'}).addTo(mapa);
     L.control.attribution({position:'topright', prefix:false}).addTo(mapa);
     var ico = L.divIcon({className:'', html:'<div class="pin"></div>', iconSize:[18,18], iconAnchor:[9,9]});
@@ -102,8 +118,8 @@
   document.querySelectorAll('#paradas button').forEach(function(b){ b.addEventListener('click', function(){
     document.querySelectorAll('#paradas button').forEach(function(x){ x.setAttribute('aria-pressed', x===b); }); ir(+b.dataset.i); }); });
   function cargarMapa(){
-    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='; css.crossOrigin = ''; document.head.appendChild(css);
-    var js = document.createElement('script'); js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; js.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='; js.crossOrigin = ''; js.onload = armarMapa; document.head.appendChild(js);
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'lib/leaflet.css'; document.head.appendChild(css);
+    var js = document.createElement('script'); js.src = 'lib/leaflet.js'; js.onload = armarMapa; document.head.appendChild(js);
   }
   if ('IntersectionObserver' in window) { var im = new IntersectionObserver(function(e){ if (e[0].isIntersecting) { cargarMapa(); im.disconnect(); } }, {rootMargin:'600px'}); im.observe(document.getElementById('mapa')); } else cargarMapa();
 

@@ -4,11 +4,235 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Pedro Pablo Orellana, jefe de Gabinete de la Municipalidad de Famaillá, Tucumán. Gestión con cifras y fuentes, obras, prensa y contacto con los vecinos.">
+<meta name="theme-color" content="#071426">
+<link rel="canonical" href="https://septimionicolas.github.io/ppo-famailla/">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Pedro Pablo Orellana">
+<meta property="og:title" content="Pedro Pablo Orellana · Jefe de Gabinete de Famaillá">
+<meta property="og:description" content="Juventud, vocación y compromiso al servicio de la gente. Mirá la gestión, con cifras y fuentes.">
+<meta property="og:url" content="https://septimionicolas.github.io/ppo-famailla/">
+<meta property="og:image" content="https://septimionicolas.github.io/ppo-famailla/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Pedro Pablo Orellana, jefe de Gabinete de Famaillá">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/retrato.webp" imagesrcset="img/retrato-520.webp 520w, img/retrato.webp 820w" imagesizes="(min-width:900px) 440px, 60vw" fetchpriority="high">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Pedro Pablo Orellana · Famaillá (borrador)</title>
-<link rel="stylesheet" href="estilo.css">
+<style>
+:root{
+  --noche:#071426; --noche2:#0c2038; --tinta:#eaf2fb; --suave:#9fb4cc;
+  --celeste:#74c0f4; --celeste2:#3b8fd6; --oro:#f2b84b; --linea:rgba(160,200,240,.16);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--noche);color:var(--tinta);font-family:var(--sans);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--celeste)}
+.salto{position:absolute;left:-999px;top:0;background:var(--oro);color:#111;padding:10px 14px;z-index:99}
+.salto:focus{left:8px;top:8px}
+.ancho{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(2rem,6vw,3.4rem)}
+.volanta{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--oro);font-weight:700;margin:0 0 14px}
+section{padding:clamp(64px,10vw,120px) 0;position:relative}
+.bajada{color:var(--suave);max-width:60ch;margin:16px 0 0;font-size:1.05rem}
+
+/* Loader */
+#carga{position:fixed;inset:0;background:var(--noche);z-index:50;display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#carga.fuera{opacity:0;visibility:hidden}
+#carga b{font-family:var(--serif);font-size:clamp(4rem,22vw,11rem);font-weight:600;color:var(--tinta);font-variant-numeric:tabular-nums}
+#carga span{position:absolute;bottom:9vh;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--suave)}
+
+/* Barra */
+header.barra{position:fixed;inset:0 0 auto 0;z-index:20;padding:12px 0;transition:background .3s,backdrop-filter .3s}
+header.barra.fija{background:rgba(7,20,38,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--linea)}
+.barra .ancho{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mono{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta);font-weight:700;letter-spacing:.04em}
+.mono i{font-style:normal;font-family:var(--serif);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:.95rem;
+  background:radial-gradient(circle at 30% 25%,#fff 0 8%,var(--celeste) 30%,var(--celeste2) 70%,#1b4f86);color:#06213c;box-shadow:0 4px 14px rgba(59,143,214,.5),inset 0 -3px 6px rgba(0,0,0,.25)}
+.mono small{font-weight:500;color:var(--suave);display:none}
+.mono img{width:34px;height:40px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+nav.enlaces{display:flex;gap:4px;align-items:center}
+nav.enlaces a{color:var(--tinta);text-decoration:none;font-size:.86rem;padding:10px 10px;border-radius:8px;display:none}
+.pausa .largo{display:none}
+.menu{font:inherit;font-size:.8rem;font-weight:700;color:#04192e;background:linear-gradient(180deg,#b6e0fc,var(--celeste));border:0;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer}
+.panel{position:fixed;inset:64px 12px auto 12px;z-index:19;background:rgba(7,20,38,.97);border:1px solid var(--linea);border-radius:20px;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.panel[hidden]{display:none}
+.panel a{color:var(--tinta);text-decoration:none;padding:14px 12px;border-radius:12px;background:rgba(255,255,255,.04);font-family:var(--serif);font-size:1.05rem}
+nav.enlaces a:hover{background:rgba(255,255,255,.07)}
+.pausa{background:none;border:1px solid var(--linea);color:var(--suave);border-radius:999px;padding:9px 13px;font:inherit;font-size:.76rem;cursor:pointer;min-height:40px;white-space:nowrap}
+@media(min-width:820px){nav.enlaces a{display:block}.mono small{display:inline}.menu,.panel{display:none!important}.pausa .largo{display:inline}.pausa .corto{display:none}}
+
+/* Portada */
+.portada{min-height:100svh;padding:0;display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.portada::before{content:"";position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(60% 50% at 78% 30%,rgba(116,192,244,.28),transparent 70%),
+  radial-gradient(50% 40% at 10% 90%,rgba(242,184,75,.16),transparent 70%),
+  linear-gradient(180deg,#0a1c33,var(--noche))}
+.franjas{position:absolute;inset:0;z-index:-1;opacity:.5;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(116,192,244,.05) 46px 47px)}
+.portada .ancho{display:grid;gap:0;align-items:end;padding-top:78px}
+.retrato{position:relative;justify-self:center;width:min(60vw,430px);aspect-ratio:820/1280;order:1;margin-bottom:-34px}
+.retrato img{width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:220px 220px 0 0;
+  -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent);will-change:transform}
+.retrato::after{content:"";position:absolute;inset:-14px -14px 20% -14px;border:1px solid rgba(116,192,244,.4);border-radius:240px 240px 0 0;border-bottom:0;pointer-events:none}
+.titular{order:2;position:relative;padding-bottom:clamp(34px,7vw,70px)}
+.titular h1{font-size:clamp(3.1rem,15vw,8.6rem);letter-spacing:-.02em}
+.titular h1 em{font-style:italic;color:var(--celeste);display:block}
+.lema{font-size:clamp(1.05rem,3.4vw,1.4rem);margin:18px 0 0;max-width:32ch}
+.cargos{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.cargos li{border:1px solid var(--linea);background:rgba(255,255,255,.04);border-radius:999px;padding:8px 14px;font-size:.82rem}
+.cargos li:first-child{background:var(--oro);color:#1a1205;border-color:transparent;font-weight:700}
+.baja{display:inline-flex;gap:10px;align-items:center;margin-top:26px;color:var(--suave);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+.baja::after{content:"";width:1px;height:38px;background:linear-gradient(var(--celeste),transparent);animation:cae 1.8s infinite}
+@keyframes cae{0%{transform:scaleY(0);transform-origin:top}60%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(1);opacity:0}}
+@media(min-width:900px){
+  .portada .ancho{grid-template-columns:1.25fr .75fr;gap:30px}
+  .titular{order:1}.retrato{order:2;width:100%;max-width:440px;margin-bottom:0;justify-self:end}
+}
+
+/* Cifras */
+.cifras{background:linear-gradient(180deg,var(--noche),var(--noche2))}
+.grilla4{display:grid;gap:14px;margin-top:40px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.grilla4{grid-template-columns:repeat(4,1fr)}}
+.cifra{border:1px solid var(--linea);border-radius:20px;padding:22px 18px;background:linear-gradient(160deg,rgba(116,192,244,.1),rgba(255,255,255,.02));display:flex;flex-direction:column;gap:8px;min-height:210px}
+.cifra b{font-family:var(--serif);font-size:clamp(2.8rem,11vw,4.6rem);line-height:1;color:var(--tinta);font-variant-numeric:tabular-nums}
+.cifra b sup{font-size:.4em;color:var(--oro);vertical-align:top;margin-left:2px}
+.cifra p{margin:0;font-size:.95rem}
+.cifra a{margin-top:auto;font-size:.74rem;color:var(--suave);text-decoration:underline;text-underline-offset:3px}
+
+/* Trayectoria */
+.linea{list-style:none;padding:0;margin:44px 0 0;display:grid;gap:0;border-left:1px solid var(--linea)}
+.linea li{padding:0 0 34px 26px;position:relative}
+.linea li::before{content:"";position:absolute;left:-7px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--celeste);box-shadow:0 0 0 5px rgba(116,192,244,.16)}
+.linea time{font-family:var(--serif);font-size:1.7rem;color:var(--oro);display:block}
+.linea h3{font-size:1.35rem;margin:4px 0 6px}
+.linea p{margin:0;color:var(--suave);max-width:58ch}
+blockquote{margin:10px 0 0;padding:0;font-family:var(--serif);font-style:italic;font-size:1.12rem;color:var(--tinta)}
+
+/* Gestión */
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 22px}
+.filtros button{font:inherit;font-size:.86rem;color:var(--tinta);background:rgba(255,255,255,.05);border:1px solid var(--linea);border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px;transition:transform .15s,background .2s}
+.filtros button[aria-pressed=true]{background:linear-gradient(180deg,#9ad4fa,var(--celeste2));color:#04192e;font-weight:700;border-color:transparent;box-shadow:0 6px 18px rgba(59,143,214,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+.filtros button:active{transform:scale(.96)}
+.tarjetas{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:700px){.tarjetas{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.tarjetas{grid-template-columns:repeat(3,1fr)}}
+.tarjeta{border:1px solid var(--linea);border-radius:20px;padding:22px;background:var(--noche2);display:flex;flex-direction:column;gap:10px;transition:transform .25s,border-color .25s}
+.tarjeta:hover{transform:translateY(-4px);border-color:rgba(116,192,244,.5)}
+.tarjeta[hidden]{display:none}
+.estado{align-self:flex-start;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:5px 10px;border-radius:6px;background:rgba(116,192,244,.16);color:var(--celeste)}
+.estado.obra{background:rgba(242,184,75,.18);color:var(--oro)}
+.tarjeta h3{font-size:1.4rem}
+.tarjeta p{margin:0;color:var(--suave);font-size:.95rem}
+.tarjeta .pie{margin-top:auto;display:flex;justify-content:space-between;gap:10px;font-size:.78rem;color:var(--suave);padding-top:10px;border-top:1px solid var(--linea)}
+
+/* Galería */
+.cerca{padding-bottom:40px}
+.riel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 20px 24px;scrollbar-width:none;cursor:grab}
+.riel::-webkit-scrollbar{display:none}
+.riel figure{margin:0;flex:0 0 min(82vw,520px);scroll-snap-align:center;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:4/3;background:#0b1a2e}
+.riel img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.riel figcaption{position:absolute;inset:auto 0 0 0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(4,12,24,.92));font-size:.9rem}
+.riel figcaption a{color:var(--suave);font-size:.74rem;display:block;margin-top:2px}
+
+/* Famaillá */
+.ciudad{text-align:center;background:radial-gradient(70% 90% at 50% 0,rgba(242,184,75,.16),transparent 70%),var(--noche2)}
+.ciudad q{font-family:var(--serif);font-size:clamp(1.8rem,6.4vw,3.6rem);line-height:1.12;display:block;quotes:none;max-width:20ch;margin:0 auto}
+.ciudad q span{color:var(--oro);font-style:italic}
+
+/* Contacto */
+.contacto .caja{border:1px solid var(--linea);border-radius:26px;padding:clamp(22px,5vw,44px);background:linear-gradient(150deg,rgba(116,192,244,.12),rgba(255,255,255,.02));display:grid;gap:26px}
+@media(min-width:860px){.contacto .caja{grid-template-columns:1fr 1fr;align-items:start}}
+form{display:grid;gap:12px}
+label{font-size:.8rem;color:var(--suave);display:grid;gap:6px}
+input,select,textarea{font:inherit;color:var(--tinta);background:rgba(4,12,24,.6);border:1px solid var(--linea);border-radius:12px;padding:13px 14px;width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.boton{font:inherit;font-weight:700;border:0;border-radius:14px;padding:15px 22px;cursor:pointer;color:#04192e;background:linear-gradient(180deg,#b6e0fc,var(--celeste) 45%,var(--celeste2));box-shadow:0 10px 26px rgba(59,143,214,.45),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(0,0,0,.18);text-decoration:none;display:inline-block;text-align:center}
+.boton:active{transform:translateY(2px)}
+.aviso{font-size:.78rem;color:var(--suave);margin:0}
+#gracias{color:var(--oro);font-weight:600;min-height:1.4em;margin:0}
+
+footer{border-top:1px solid var(--linea);padding:34px 0 46px;color:var(--suave);font-size:.8rem}
+footer strong{color:var(--tinta)}
+footer .arriba{display:inline-block;margin-top:14px;color:var(--tinta);font-weight:700;text-decoration:none;border:1px solid var(--linea);border-radius:999px;padding:10px 16px}
+
+/* Progreso, cielo, cinta, mapa */
+#avance{position:fixed;left:0;top:0;height:3px;width:100%;z-index:30;background:linear-gradient(90deg,var(--celeste),#fff,var(--oro));transform-origin:0 50%;transform:scaleX(0)}
+#cielo{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.titular h1 .l{display:inline-block;opacity:0;transform:translateY(.6em) rotate(6deg);transition:opacity .7s,transform .9s cubic-bezier(.2,.9,.2,1)}
+body.listo .titular h1 .l{opacity:1;transform:none}
+.retrato{perspective:900px}
+.retrato img{transition:transform .25s ease-out}
+.cinta{overflow:hidden;border-block:1px solid var(--linea);background:#06101f;padding:16px 0}
+.cinta div{display:flex;gap:38px;width:max-content;animation:corre 38s linear infinite;font-family:var(--serif);font-size:clamp(1.3rem,4vw,2rem);white-space:nowrap}
+.cinta span::after{content:"✦";color:var(--oro);margin-left:38px;font-size:.6em;vertical-align:middle}
+.cinta span:nth-child(even){color:var(--celeste);font-style:italic}
+@keyframes corre{to{transform:translateX(-50%)}}
+.tarjeta{transform-style:preserve-3d;will-change:transform}
+.territorio .marco{margin-top:34px;border:1px solid var(--linea);border-radius:24px;overflow:hidden;position:relative;background:#06101f}
+#mapa{height:min(68vh,520px);width:100%;background:#06101f}
+.paradas{display:flex;gap:8px;overflow-x:auto;padding:14px;scrollbar-width:none;position:absolute;inset:auto 0 0 0;z-index:500;background:linear-gradient(transparent,rgba(4,12,24,.92) 40%)}
+.paradas::-webkit-scrollbar{display:none}
+.paradas button{flex:0 0 auto;font:inherit;font-size:.84rem;color:var(--tinta);background:rgba(7,20,38,.86);border:1px solid var(--linea);border-radius:14px;padding:10px 14px;text-align:left;cursor:pointer;min-height:44px;backdrop-filter:blur(6px)}
+.paradas button b{display:block;font-family:var(--serif);font-size:1rem}
+.paradas button small{color:var(--suave)}
+.paradas button[aria-pressed=true]{border-color:var(--oro);box-shadow:0 0 0 1px var(--oro) inset}
+.pin{width:18px;height:18px;border-radius:50%;background:var(--oro);border:3px solid #fff;box-shadow:0 0 0 6px rgba(242,184,75,.3),0 0 22px var(--oro)}
+.leaflet-container{font:inherit;background:#06101f}
+.leaflet-layer.noche{filter:invert(1) hue-rotate(185deg) saturate(.55) brightness(.85) contrast(.95)}
+.leaflet-control-attribution{background:rgba(7,20,38,.7)!important;color:var(--suave)!important;font-size:.62rem}.leaflet-control-attribution a{color:var(--suave)!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--noche2);color:var(--tinta)}
+.notamapa{font-size:.78rem;color:var(--suave);margin:12px 0 0}
+/* Año mes a mes */
+.anio{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:30px 20px 10px;scrollbar-width:none;position:relative}
+.anio::-webkit-scrollbar{display:none}
+.anio li{list-style:none;flex:0 0 min(70vw,260px);scroll-snap-align:start;border-top:2px solid var(--celeste);padding:16px 4px 0;position:relative}
+.anio li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--oro);box-shadow:0 0 14px var(--oro)}
+.anio b{font-family:var(--serif);font-size:2rem;color:var(--tinta);display:block;line-height:1}
+.anio strong{display:block;margin:8px 0 4px;font-size:1.02rem}
+.anio span{color:var(--suave);font-size:.88rem}
+/* Redes */
+.redes .fila{display:grid;gap:14px;margin-top:34px}
+@media(min-width:900px){.redes .fila{grid-template-columns:.9fr 2fr;align-items:stretch}}
+.seguir{border-radius:24px;padding:26px;color:#fff;text-decoration:none;display:flex;flex-direction:column;gap:10px;justify-content:space-between;min-height:230px;
+  background:linear-gradient(135deg,#5b51d8,#c13584 45%,#f77737 80%,#fcaf45);box-shadow:0 18px 40px rgba(193,53,132,.35),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .25s}
+.seguir:hover{transform:translateY(-4px) scale(1.01)}
+.seguir b{font-family:var(--serif);font-size:clamp(1.5rem,5vw,2rem);line-height:1.1;display:block}
+.seguir .n{display:flex;gap:18px;font-size:.86rem}.seguir .n strong{display:block;font-size:1.35rem;font-family:var(--serif)}
+.seguir .ir{align-self:flex-start;background:#fff;color:#7a1f57;font-weight:700;border-radius:999px;padding:11px 18px;display:inline-flex;gap:8px;align-items:center}
+.reels{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:620px){.reels{grid-template-columns:repeat(4,1fr)}}
+.reels a{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;display:block;background:#0b1a2e;color:#fff;text-decoration:none}
+.reels img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.reels a:hover img{transform:scale(1.07)}
+.reels span{position:absolute;inset:auto 0 0 0;padding:34px 12px 12px;background:linear-gradient(transparent,rgba(4,12,24,.94));font-size:.84rem;font-weight:600;line-height:1.25}
+.reels a::before{content:"";position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(4,12,24,.6);z-index:1}
+.reels a::after{content:"";position:absolute;top:19px;right:20px;border-left:11px solid #fff;border-block:8px solid transparent;z-index:2}
+.red{display:inline-flex;align-items:center;gap:8px}
+/* Prensa */
+.notas{display:grid;gap:0;margin-top:34px;border-top:1px solid var(--linea)}
+.notas a{display:grid;gap:4px;padding:20px 0;border-bottom:1px solid var(--linea);text-decoration:none;color:var(--tinta);transition:padding .25s,background .25s}
+.notas a:hover{padding-left:14px;background:rgba(116,192,244,.06)}
+.notas small{color:var(--oro);letter-spacing:.14em;text-transform:uppercase;font-size:.7rem;font-weight:700}
+.notas b{font-family:var(--serif);font-weight:600;font-size:clamp(1.15rem,3.4vw,1.6rem);line-height:1.2}
+.notas span{color:var(--suave);font-size:.92rem}
+
+/* Aparición */
+.ver{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.ver.si{opacity:1;transform:none}
+body.quieto *{animation:none!important;transition:none!important}
+body.quieto .ver,body.quieto .titular h1 .l{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.ver,.titular h1 .l{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
@@ -17,13 +241,17 @@
 
 <header class="barra" id="barra">
   <div class="ancho">
-    <a class="mono" href="#inicio" aria-label="Inicio"><i>PPO</i><span>Pedro Pablo Orellana <small>· Famaillá</small></span></a>
+    <a class="mono" href="#inicio"><img src="escudo.svg" width="34" height="40" alt="Escudo justicialista"><span>Pedro Pablo Orellana <small>· Famaillá</small></span></a>
     <nav class="enlaces" aria-label="Secciones">
-      <a href="#cifras">Cifras</a><a href="#trayectoria">Trayectoria</a><a href="#gestion">Gestión</a><a href="#medios">Medios</a><a href="#territorio">Territorio</a><a href="#cerca">Con la gente</a><a href="#contacto">Tu idea</a>
-      <button class="pausa" id="pausa" aria-pressed="false">Pausar movimiento</button>
+      <a href="#cifras">Cifras</a><a href="#trayectoria">Trayectoria</a><a href="#gestion">Gestión</a><a href="#medios">Medios</a><a href="#territorio">Territorio</a><a href="#redes">Redes</a><a href="#contacto">Tu idea</a><a class="red" href="https://www.instagram.com/pedropablo_orellana/" target="_blank" rel="noopener" aria-label="Instagram de Pedro Pablo Orellana"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <button class="pausa" id="pausa" aria-pressed="false" aria-label="Pausar movimiento"><span class="corto" aria-hidden="true">❚❚</span><span class="largo">Pausar movimiento</span></button>
+      <button class="menu" id="menu" aria-expanded="false" aria-controls="panel">Menú</button>
     </nav>
   </div>
 </header>
+<nav class="panel" id="panel" aria-label="Secciones" hidden>
+  <a href="#cifras">Cifras</a><a href="#trayectoria">Trayectoria</a><a href="#anio">2026</a><a href="#gestion">Gestión</a><a href="#medios">Medios</a><a href="#territorio">Territorio</a><a href="#redes">Redes</a><a href="#contacto">Tu idea</a>
+</nav>
 
 <main id="contenido">
 <section class="portada" id="inicio">
@@ -37,7 +265,7 @@
       <ul class="cargos"><li>Jefe de Gabinete</li><li>Concejal en uso de licencia</li></ul>
       <a class="baja" href="#cifras">Recorré la gestión</a>
     </div>
-    <div class="retrato"><img id="retrato" src="img/retrato.jpg" alt="Retrato de Pedro Pablo Orellana, de traje gris con escarapela argentina" width="820" height="1380" fetchpriority="high"></div>
+    <div class="retrato"><img id="retrato" src="img/retrato.webp" srcset="img/retrato-520.webp 520w, img/retrato.webp 820w" sizes="(min-width:900px) 440px, 60vw" decoding="async" alt="Retrato de Pedro Pablo Orellana, de traje gris con escarapela argentina" width="820" height="1380" fetchpriority="high"></div>
   </div>
 </section>
 
@@ -150,12 +378,12 @@
     <p class="bajada ver">Deslizá para recorrer.</p>
   </div>
   <div class="riel" id="riel" tabindex="0" aria-label="Galería de fotos, deslizable">
-    <figure><img loading="lazy" src="img/DdhXlqLFB_d.jpg" alt="Pedro Pablo Orellana abrazado con tres vecinas en un festejo nocturno"><figcaption>Con vecinas, en un festejo de la ciudad</figcaption></figure>
-    <figure><img loading="lazy" src="img/De-0eNzkXLJ.jpg" alt="Familias reunidas en mesas al aire libre de noche"><figcaption>Día de la Madre en Nueva Baviera</figcaption></figure>
-    <figure><img loading="lazy" src="img/DeuU7JRlMKH.jpg" alt="Reunión de trabajo en un despacho, tres personas alrededor de un escritorio"><figcaption>Reunión de trabajo en el Ministerio del Interior</figcaption></figure>
-    <figure><img loading="lazy" src="img/DZ76y08ht44.jpg" alt="Pedro Pablo Orellana entre dos mujeres en una oficina"><figcaption>Encuentros de trabajo</figcaption></figure>
-    <figure><img loading="lazy" src="img/DaLR1cFEamS.jpg" alt="Pedro Pablo Orellana conversa con una religiosa y otra mujer"><figcaption>Con las instituciones de la comunidad</figcaption></figure>
-    <figure><img loading="lazy" src="img/DQJpuKbEUla.jpg" alt="Pedro Pablo Orellana habla con micrófono en un escenario"><figcaption>En un acto, con la palabra</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" width="880" height="660" src="img/DdhXlqLFB_d.webp" alt="Pedro Pablo Orellana abrazado con tres vecinas en un festejo nocturno"><figcaption>Con vecinas, en un festejo de la ciudad</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" width="880" height="660" src="img/De-0eNzkXLJ.webp" alt="Familias reunidas en mesas al aire libre de noche"><figcaption>Día de la Madre en Nueva Baviera</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" width="880" height="660" src="img/DeuU7JRlMKH.webp" alt="Reunión de trabajo en un despacho, tres personas alrededor de un escritorio"><figcaption>Reunión de trabajo en el Ministerio del Interior</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" width="880" height="660" src="img/DZ76y08ht44.webp" alt="Pedro Pablo Orellana entre dos mujeres en una oficina"><figcaption>Encuentros de trabajo</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" width="880" height="660" src="img/DaLR1cFEamS.webp" alt="Pedro Pablo Orellana conversa con una religiosa y otra mujer"><figcaption>Con las instituciones de la comunidad</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" width="880" height="660" src="img/DQJpuKbEUla.webp" alt="Pedro Pablo Orellana habla con micrófono en un escenario"><figcaption>En un acto, con la palabra</figcaption></figure>
   </div>
 </section>
 
@@ -164,6 +392,27 @@
     <p class="volanta ver">Famaillá</p>
     <q class="ver">Dicen que las mejores cosas del mundo están lejos. <span>La mejor empanada del mundo está acá.</span></q>
     <p class="bajada ver" style="margin-inline:auto">Capital Nacional de la Empanada.</p>
+  </div>
+</section>
+
+<section class="redes" id="redes">
+  <div class="ancho">
+    <p class="volanta ver">En redes</p>
+    <h2 class="ver">La gestión, todos los días.</h2>
+    <p class="bajada ver">Lo que pasa en Famaillá lo cuenta él mismo en Instagram.</p>
+    <div class="fila">
+      <a class="seguir ver" href="https://www.instagram.com/pedropablo_orellana/" target="_blank" rel="noopener">
+        <b>@pedropablo_orellana</b>
+        <span class="n"><span><strong>2.738</strong>seguidores</span><span><strong>220</strong>publicaciones</span></span>
+        <span class="ir"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Seguir en Instagram</span>
+      </a>
+      <div class="reels">
+        <a class="ver" href="https://www.instagram.com/reel/Dc9AfAsN906/" target="_blank" rel="noopener"><img loading="lazy" decoding="async" width="480" height="600" src="img/r-Dc9AfAsN906.webp" alt="Vista aérea de la obra del nuevo cementerio de Famaillá"><span>El nuevo Cementerio, desde el aire</span></a>
+        <a class="ver" href="https://www.instagram.com/reel/DeH9ZjGtc58/" target="_blank" rel="noopener"><img loading="lazy" decoding="async" width="480" height="600" src="img/r-DeH9ZjGtc58.webp" alt="Pedro Pablo Orellana junto a una emprendedora de costura"><span>Máquinas para una emprendedora</span></a>
+        <a class="ver" href="https://www.instagram.com/reel/DZRHgJhxdsf/" target="_blank" rel="noopener"><img loading="lazy" decoding="async" width="480" height="600" src="img/r-DZRHgJhxdsf.webp" alt="Ingreso a la ciudad con el cartel de Famaillá"><span>La mejor empanada del mundo</span></a>
+        <a class="ver" href="https://www.instagram.com/reel/DaTNjPMtn_L/" target="_blank" rel="noopener"><img loading="lazy" decoding="async" width="480" height="600" src="img/r-DaTNjPMtn_L.webp" alt="Recibimiento al arzobispo de Tucumán en Famaillá"><span>Bienvenida a Monseñor Sánchez</span></a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -192,6 +441,7 @@
 <footer>
   <div class="ancho">
     <p><strong>Borrador de demostración, no oficial y sin publicar.</strong> Textos, cifras y fotos tomados de notas de prensa enlazadas y del Instagram público <a href="https://www.instagram.com/pedropablo_orellana/" target="_blank" rel="noopener">@pedropablo_orellana</a>. No es un sitio de la Municipalidad de Famaillá. Falta la revisión de Pedro.</p>
+    <a class="arriba" href="#inicio">↑ Volver arriba</a> <a class="arriba red" href="https://www.instagram.com/pedropablo_orellana/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Instagram</a>
   </div>
 </footer>
 
