@@ -62,6 +62,7 @@
   // Enlaces internos: salto directo y reajuste cuando la sección termina de medirse
   document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return; var d = document.querySelector(a.getAttribute('href')); if (!d) return;
     e.preventDefault(); history.replaceState(null, '', a.getAttribute('href'));
+    document.body.classList.add('todo');
     function saltar(){ d.scrollIntoView({behavior:'auto'}); }
     saltar(); requestAnimationFrame(function(){ requestAnimationFrame(saltar); }); setTimeout(saltar, 250); setTimeout(saltar, 600); });
 
